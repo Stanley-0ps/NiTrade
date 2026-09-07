@@ -1,0 +1,28 @@
+# Binaries / build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Local environment — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Test & coverage artifacts
+coverage.out
+coverage.html
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Go workspace
+go.work
+go.work.sum
