@@ -1,0 +1,165 @@
+
+{% extends 'base.html' %}
+
+{% block title %}NiTrade | Discover Local Businesses in Otukpo{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-content">
+        <span class="eyebrow">YOUR LOCAL BUSINESS DIRECTORY</span>
+
+        <h1>Discover the best of <span>Otukpo.</span></h1>
+
+        <p>
+            Find trusted local businesses, explore services
+            and discover what your community has to offer.
+        </p>
+
+        <form method="GET" action="{% url 'home' %}" class="search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search businesses, services or locations..."
+                value="{{ query }}"
+                aria-label="Search businesses"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="hero-note">
+            Discover local businesses. Support your community.
+        </div>
+    </div>
+</section>
+
+
+<section class="categories-section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE BY CATEGORY</span>
+                <h2>What are you looking for?</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            {% for category in categories %}
+                <div class="category-card">
+                    <span class="category-dot"></span>
+                    <h3>{{ category.name }}</h3>
+                </div>
+            {% empty %}
+                <p class="empty-message">
+                    Business categories will appear here soon.
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+
+<section class="businesses-section" id="businesses">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DISCOVER YOUR COMMUNITY</span>
+                <h2>
+                    {% if query %}
+                        Search results
+                    {% else %}
+                        Recently added businesses
+                    {% endif %}
+                </h2>
+            </div>
+        </div>
+
+        {% if query %}
+            <p class="results-note">
+                Showing results for "{{ query }}"
+            </p>
+        {% endif %}
+
+        <div class="business-grid">
+
+            {% for business in businesses %}
+               <a href="{% url 'business_detail' business.pk %}" class="business-card">
+
+                    {% if business.image %}
+                        <img
+                            src="{{ business.image.url }}"
+                            alt="{{ business.name }}"
+                            class="business-image"
+                        >
+                    {% else %}
+                        <div class="business-placeholder">
+                            {{ business.name|first|upper }}
+                        </div>
+                    {% endif %}
+
+                    <div class="business-info">
+
+                        {% if business.category %}
+                            <span class="business-category">
+                                {{ business.category.name }}
+                            </span>
+                        {% endif %}
+
+                        <h3>{{ business.name }}</h3>
+
+                        <p class="business-description">
+                            {{ business.description|truncatewords:18 }}
+                        </p>
+
+                        <p class="business-location">
+                            {{ business.address }}
+                            {% if business.ward %}
+                                · {{ business.ward }}
+                            {% endif %}
+                        </p>
+
+                        {% if business.is_verified %}
+                            <span class="verified-label">
+                                ✓ Verified business
+                            </span>
+                        {% endif %}
+
+                    </div>
+                </a>
+
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No businesses found</h3>
+                    <p>
+                        {% if query %}
+                            Try another search term.
+                        {% else %}
+                            Business listings will appear here once they are added.
+                        {% endif %}
+                    </p>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<section class="community-section">
+    <div class="container community-content">
+        <span class="eyebrow">GROW WITH YOUR COMMUNITY</span>
+        <h2>Have a business in Otukpo?</h2>
+        <p>
+            Give your business the visibility it deserves.
+            Help more people discover your products and services.
+        </p>
+        <a href="{% url 'admin:index' %}" class="primary-button">
+            Business Portal
+        </a>
+    </div>
+</section>
+
+{% endblock %}

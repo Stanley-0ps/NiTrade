@@ -1,26 +1,33 @@
-# Binaries / build output
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database
+*.sqlite3
+
+# Build output
 /bin/
 /dist/
 *.exe
 *.test
 *.out
 
-# Local environment — never commit real secrets
-.env
-.env.*
-!.env.example
-
-# Test & coverage artifacts
+# Test and coverage artifacts
 coverage.out
 coverage.html
 
-# IDE / editor
+# IDE and OS
 .idea/
 .vscode/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 
 # Go workspace

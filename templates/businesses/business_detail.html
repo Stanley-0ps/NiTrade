@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ business.name }} | NiTrade{% endblock %}
+
+{% block content %}
+
+<section class="business-detail-section">
+    <div class="container">
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to businesses
+        </a>
+
+        <div class="detail-card">
+
+            {% if business.image %}
+                <img
+                    src="{{ business.image.url }}"
+                    alt="{{ business.name }}"
+                    class="detail-image"
+                >
+            {% else %}
+                <div class="detail-placeholder">
+                    {{ business.name|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="detail-content">
+
+                {% if business.category %}
+                    <span class="business-category">
+                        {{ business.category.name }}
+                    </span>
+                {% endif %}
+
+                <h1>{{ business.name }}</h1>
+
+                {% if business.is_verified %}
+                    <span class="verified-label">
+                        ✓ Verified business
+                    </span>
+                {% endif %}
+
+                <p class="detail-description">
+                    {{ business.description }}
+                </p>
+
+                <div class="contact-details">
+                    <h3>Business Information</h3>
+
+                    <p><strong>Address:</strong> {{ business.address }}</p>
+
+                    {% if business.ward %}
+                        <p><strong>Ward:</strong> {{ business.ward }}</p>
+                    {% endif %}
+
+                    <p><strong>Phone:</strong> {{ business.phone }}</p>
+
+                    {% if business.email %}
+                        <p><strong>Email:</strong> {{ business.email }}</p>
+                    {% endif %}
+
+                    {% if business.website %}
+                        <p>
+                            <strong>Website:</strong>
+                            <a href="{{ business.website }}" target="_blank" rel="noopener noreferrer">
+                                Visit website
+                            </a>
+                        </p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        <section class="reviews-section">
+            <h2>Customer Reviews</h2>
+
+            {% for review in reviews %}
+                <div class="review-card">
+                    <h3>{{ review.user.username }}</h3>
+
+                    <p class="review-rating">
+                        {{ review.rating }}/5 stars
+                    </p>
+
+                    <p>{{ review.comment }}</p>
+
+                    <small>{{ review.created_at|date:"F j, Y" }}</small>
+                </div>
+            {% empty %}
+                <p>No reviews yet. Be the first to review this business!</p>
+            {% endfor %}
+        </section>
+
+    </div>
+</section>
+
+{% endblock %}
