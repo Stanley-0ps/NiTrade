@@ -68,3 +68,4 @@ def business_detail(request, pk):
         'businesses/business_detail.html',
         context
     )
+

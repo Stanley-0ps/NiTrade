@@ -6,13 +6,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Discover and explore trusted local businesses in Otukpo with NiTrade.">
+
     <title>{% block title %}NiTrade | Discover Otukpo{% endblock %}</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
     <header class="site-header">
         <div class="container navbar">
+
             <a href="{% url 'home' %}" class="logo">
                 Ni<span>Trade</span><small>.</small>
             </a>
@@ -23,23 +26,65 @@
                 <a href="{% url 'home' %}#businesses">Explore Businesses</a>
             </nav>
 
-            <a href="{% url 'admin:index' %}" class="nav-button">
-                Business Portal
-            </a>
+            <div class="nav-auth">
+
+                {% if user.is_authenticated %}
+
+                    <span class="welcome-user">
+                        Welcome, {{ user.username }}
+                    </span>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-button">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="nav-login">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="nav-button">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         </div>
     </header>
 
     <main>
+        {% if messages %}
+            <div class="container messages-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
         <div class="container footer-content">
+
             <a href="{% url 'home' %}" class="logo">
                 Ni<span>Trade</span><small>.</small>
             </a>
+
             <p>Discover local. Support local. Grow together.</p>
-            <p>&copy; {% now "Y" %} NiTrade. All rights reserved.</p>
+
+            <p>
+                &copy; {% now "Y" %} NiTrade. All rights reserved.
+            </p>
+
         </div>
     </footer>
 

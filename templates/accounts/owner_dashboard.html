@@ -1,0 +1,82 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Business Owner Dashboard | NiTrade{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="container">
+
+        <div class="dashboard-header">
+            <h1>Business Owner Dashboard</h1>
+            <p>Welcome back, {{ user.username }}!</p>
+            <p>Manage and monitor your business listings on NiTrade.</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="dashboard-stat-card">
+                <h3>{{ business_count }}</h3>
+                <p>Your Business Listings</p>
+            </div>
+        </div>
+
+        <div class="dashboard-businesses">
+
+            <h2>Your Businesses</h2>
+
+            {% if businesses %}
+
+                <div class="business-grid">
+
+                    {% for business in businesses %}
+
+                        <div class="business-card">
+
+                            {% if business.image %}
+                                <img
+                                    src="{{ business.image.url }}"
+                                    alt="{{ business.name }}"
+                                >
+                            {% endif %}
+
+                            <div class="business-card-content">
+
+                                <h3>{{ business.name }}</h3>
+
+                                {% if business.category %}
+                                    <p>{{ business.category.name }}</p>
+                                {% endif %}
+
+                                <p>{{ business.address }}</p>
+
+                                <a href="{% url 'business_detail' business.pk %}">
+                                    View Business
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>You haven't listed a business yet.</h3>
+                    <p>
+                        Your business listings will appear here
+                        once you add them.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

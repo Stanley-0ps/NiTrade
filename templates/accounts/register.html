@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Account | NiTrade{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+
+        <h1>Create Your NiTrade Account</h1>
+        <p>Join NiTrade and discover businesses in Otukpo.</p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-primary">
+                Create Account
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
