@@ -24,6 +24,11 @@ urlpatterns = [
         name='logout'
     ),
     path(
+        'dashboard/',
+        views.owner_dashboard,
+        name='dashboard'
+    ),
+    path(
         'dashboard/owner/',
         views.owner_dashboard,
         name='owner_dashboard'

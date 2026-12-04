@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Your Business | NiTrade{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-container">
+
+        <h1>List Your Business</h1>
+
+        <p>
+            Add your business to NiTrade and help more people
+            discover your services in Otukpo.
+        </p>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="auth-form"
+        >
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-primary">
+                Submit Business Listing
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            <a href="{% url 'owner_dashboard' %}">
+                Back to Dashboard
+            </a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -548,6 +548,39 @@ a {
     background: #f7f7f7;
 }
 
+/* Business owner dashboard */
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.dashboard-header-copy {
+    min-width: 0;
+}
+
+.dashboard-header-copy h1 {
+    margin-bottom: 12px;
+}
+
+.dashboard-header-copy p + p {
+    margin-top: 4px;
+}
+
+.dashboard-header > .nav-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
 .auth-container {
     max-width: 500px;
     margin: 0 auto;
